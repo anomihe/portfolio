@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kenneth Anomihe</title>
+<meta name="description" content="Kenneth Anomihe, mobile and full-stack engineer. Flutter apps, payment backends, Web3 and marketplace platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a build log. Hero states the thesis + real commit activity; work is a filterable index of shipped products. */
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --ink:#0F1A2B; --muted:#596579; --line:#D7DDE6;
+  --accent:#1F4FD8; --accent-soft:#E2E9FB; --signal:#0C8A78;
+  --tile:#F7F8FB; /* logo tiles stay light in both themes so brand marks keep their colours */
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1120; --surface:#111B2E; --ink:#E7EDF6; --muted:#97A3B7; --line:#22304A;
+  --accent:#7D9BFF; --accent-soft:#1A2A52; --signal:#3CCBB4; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1120; --surface:#111B2E; --ink:#E7EDF6; --muted:#97A3B7; --line:#22304A;
+  --accent:#7D9BFF; --accent-soft:#1A2A52; --signal:#3CCBB4; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+.label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font:700 18px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav a:hover{color:var(--ink)}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+
+/* hero */
+.hero{padding-block:72px 40px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:56ch;margin:22px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .15s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--surface);padding:18px 16px}
+.stat b{display:block;font:700 clamp(26px,3.4vw,34px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat small{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.35}
+
+/* activity chart */
+.activity{margin:44px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 16px}
+.activity-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.activity-head p{margin:0;color:var(--muted);font-size:14px}
+.chart-scroll{overflow-x:auto}
+#chart{display:block;width:100%;min-width:560px;height:auto}
+#chart text{font:500 11px var(--mono);fill:var(--muted)}
+#chart .val{fill:var(--ink);font-weight:500}
+#chart .bar{fill:var(--accent);opacity:.85}
+#chart .bar.hi{fill:var(--signal);opacity:1}
+#chart .grid{stroke:var(--line);stroke-width:1}
+
+/* sections */
+section{padding-block:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.025em;margin-top:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 13px/1 var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+@media (max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.feature{grid-column:span 2;}
+@media (max-width:720px){.card.feature{grid-column:auto}}
+.card-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.card h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
+.domain{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 8px;border-radius:6px;white-space:nowrap}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:4px}
+.card ul li::marker{color:var(--signal)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{font:400 12px/1 var(--mono);padding:6px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font:400 12.5px/1.3 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:500}
+
+/* project visuals */
+.card{overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px color-mix(in srgb,var(--ink) 45%,transparent)}
+.cover{margin:-22px -22px 4px;aspect-ratio:16/9;max-width:none;background:var(--tile);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.cover img{transition:transform .4s}
+.card:hover .cover img{transform:scale(1.04)}
+.cover.logo img{max-width:60%;max-height:6.5rem;object-fit:contain}
+.cover.logo.square img{max-width:none;width:min(30%,7.5rem);max-height:none;aspect-ratio:1;object-fit:contain;border-radius:22%}
+.cover.logo.square.zoom img{width:min(62%,15rem);border-radius:0;mix-blend-mode:multiply}
+.cover.photo img{width:100%;height:100%;object-fit:cover}
+.cover.phones{background:var(--phone-bg,linear-gradient(160deg,#7A2335,#3E1220));gap:4%;grid-auto-flow:column;padding:6% 8% 0;align-items:end}
+.cover.phones img{width:100%;max-height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+.cover.phones img:nth-child(2){transform:translateY(-8%)}
+.card:hover .cover.phones img{transform:translateY(-4%)}
+.card:hover .cover.phones img:nth-child(2){transform:translateY(-12%)}
+.card.feature .cover{aspect-ratio:21/9}
+
+/* logo wall */
+.logos{margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logos .label{margin-right:6px}
+.logos img{width:48px;height:48px;border-radius:12px;object-fit:contain;background:var(--tile);border:1px solid var(--line);padding:6px;transition:transform .2s}
+.logos img.full{padding:0;object-fit:cover}
+.logos img:hover{transform:translateY(-3px) rotate(-3deg)}
+@media (max-width:480px){.logos img{width:40px;height:40px}}
+
+.visit{margin-top:auto;align-self:flex-start;display:inline-flex;gap:6px;align-items:center;font:500 13.5px/1 var(--mono);color:var(--accent);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--accent-soft)}
+.visit:hover{text-decoration:underline}
+.visit + .stack{margin-top:0}
+
+/* stack matrix */
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+.matrix h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.matrix ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.matrix li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:15px}
+.matrix li span{font:400 12px var(--mono);color:var(--muted);white-space:nowrap}
+
+/* experience */
+.exp{display:grid;gap:0;border-top:1px solid var(--line)}
+.exp-row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding-block:24px;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.exp-row{grid-template-columns:1fr;gap:6px}}
+.exp-row .when{font:500 13px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.exp-row h3{font-size:21px;font-weight:700}
+.exp-row h3 small{font:500 14px var(--body);color:var(--muted);margin-left:6px}
+.exp-row p{margin:8px 0 0;color:var(--muted);max-width:68ch}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(30px,4.6vw,50px);font-weight:800;letter-spacing:-.03em}
+.contact p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:14px 0 0;max-width:48ch}
+.contact .links{display:grid;gap:10px}
+.contact .links a,.contact .links button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));color:var(--bg);text-decoration:none;font:500 15px var(--body);background:transparent;cursor:pointer;text-align:left;width:100%;word-break:break-all}
+.contact .links a:hover,.contact .links button:hover{background:color-mix(in srgb,var(--bg) 10%,var(--ink))}
+.contact .links span{font:400 12px var(--mono);opacity:.7;white-space:nowrap}
+footer{padding-block:32px 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">kenneth<span>.</span>anomihe</a>
+    <nav aria-label="Sections">
+      <a href="#work" class="keep">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="label">Flutter developer · 4.5 years · Nigeria</p>
+        <h1 style="margin-top:16px">I build the apps people use to <em>pay, trade and run their business.</em></h1>
+        <p class="lede">Flutter is home. Around it I write the Laravel, Serverpod and Supabase backends, the Solidity contracts, the payment webhooks and the deploy scripts. Most of my work ships in fintech, Web3 and marketplaces for African users.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="https://github.com/anomihe" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>1,249</b><small>commits I authored since mid-2025</small></div>
+        <div class="stat" role="listitem"><b>19</b><small>repositories I've committed to</small></div>
+        <div class="stat" role="listitem"><b>23</b><small>products shipped or in build</small></div>
+        <div class="stat" role="listitem"><b>4</b><small>platforms: Android, iOS, Windows, web</small></div>
+        <div class="stat" role="listitem"><b>4.5</b><small>years building with Flutter</small></div>
+        <div class="stat" role="listitem"><b>291</b><small>commits in my busiest month, Oct 2026</small></div>
+      </div>
+    </div>
+
+    <div class="logos" aria-label="Apps I've built">
+      <span class="label">Apps I've built</span>
+      <img src="images/billway.png" alt="Billway" title="Billway">
+      <img src="images/knoxxpay.png" alt="KnoxxPay" title="KnoxxPay">
+      <img src="images/bitmonie.png" alt="Bitmonie" title="Bitmonie">
+      <img src="images/upscreener.jpg" alt="UpScreener Pro" title="UpScreener Pro">
+      <img src="images/sendiro.png" alt="Sendiro Wallet" title="Sendiro Wallet">
+      <img src="images/malaswap-icon.png" alt="Malaswap" title="Malaswap">
+      <img class="full" src="images/uzoya.png" alt="UZOYA Space" title="UZOYA Space">
+      <img src="images/houseplore.png" alt="Houseplore" title="Houseplore">
+      <img src="images/stitches.png" alt="Stitches" title="Stitches">
+      <img class="full" src="images/mara.png" alt="MARA" title="MARA">
+    </div>
+
+    <figure class="activity" aria-labelledby="act-title">
+      <div class="activity-head">
+        <h3 id="act-title" style="font-size:18px">Commit activity, by month</h3>
+        <p>Jun 2025 to Nov 2026 · all repositories · authored by me</p>
+      </div>
+      <div class="chart-scroll"><svg id="chart" viewBox="0 0 900 220" role="img" aria-label="Monthly commits from June 2025 to November 2026, rising from single digits to a peak of 291 in October 2026"></svg></div>
+    </figure>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="label">Selected work</p><h2>Things I've built</h2></div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="Fintech" aria-pressed="false">Fintech</button>
+          <button class="chip" data-f="Web3" aria-pressed="false">Web3</button>
+          <button class="chip" data-f="Platforms" aria-pressed="false">Marketplaces &amp; platforms</button>
+          <button class="chip" data-f="EdTech" aria-pressed="false">EdTech &amp; health</button>
+          <button class="chip" data-f="Consumer" aria-pressed="false">Consumer &amp; AI</button>
+        </div>
+      </div>
+      <div class="grid" id="projects"></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Toolkit</p><h2>What I work with</h2></div></div>
+      <div class="matrix">
+        <div><h3>Mobile</h3><ul>
+          <li>Flutter &amp; Dart <span>15 apps</span></li>
+          <li>Riverpod · GetX · Provider <span>state</span></li>
+          <li>React Native · Expo 54 <span>KnoxxPay</span></li>
+          <li>Redux Toolkit · RTK Query <span>RN</span></li>
+          <li>Flutter desktop &amp; web <span>Stitches</span></li>
+        </ul></div>
+        <div><h3>Backend &amp; data</h3><ul>
+          <li>Laravel · PHP <span>3 platforms</span></li>
+          <li>Serverpod (Dart) <span>3 platforms</span></li>
+          <li>Supabase · Edge Functions · RLS <span>4 apps</span></li>
+          <li>GraphQL · REST APIs <span>Cloudnotte</span></li>
+          <li>PostgreSQL · PostGIS · Redis <span>data</span></li>
+          <li>Firebase · FCM push <span>notify</span></li>
+        </ul></div>
+        <div><h3>Web &amp; Web3</h3><ul>
+          <li>Next.js · React <span>3 portals</span></li>
+          <li>Jaspr (Dart SSR) <span>3 sites</span></li>
+          <li>Solidity AMM contracts <span>Malaswap</span></li>
+          <li>web3dart · WalletConnect <span>wallets</span></li>
+          <li>Solana payments <span>Televoris</span></li>
+        </ul></div>
+        <div><h3>Shipping</h3><ul>
+          <li>Docker · DigitalOcean · AWS EC2 <span>deploy</span></li>
+          <li>Microsoft Store · Partner Center <span>Windows</span></li>
+          <li>Codemagic · EAS · GitHub Actions <span>CI</span></li>
+          <li>App Store &amp; Play signing <span>release</span></li>
+          <li>LiveKit · WebRTC · WebSockets <span>realtime</span></li>
+          <li>Payment webhooks · virtual accounts <span>fintech</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="label">Experience</p><h2>Where I've worked</h2></div></div>
+      <div class="exp">
+        <div class="exp-row">
+          <div class="when">Jun 2025 – present</div>
+          <div><h3>Rick Development <small>Software Engineer / Flutter Developer · Remote</small></h3>
+          <p>Client work across fintech and Web3: Billway, KnoxxPay, Bitmonie, Safevano, Sendiro, NunuPay, Malaswap, UpScreener, Televoris and Bizpaddi. Transfers, virtual cards, KYC/BVN and Sign in with Apple on Billway; React Native and Codemagic signing on KnoxxPay; App Store releases for Bitmonie and Sendiro. I run App Store and Play Store release pipelines across several client Apple Developer organisations.</p></div>
+        </div>
+        <div class="exp-row">
+          <div class="when">Aug 2024 – Mar 2026</div>
+          <div><h3>Meghee · Cloudnotte Limited <small>Flutter Developer, then Mobile Engineer · Hybrid</small></h3>
+          <p>Built the Cloudnotte school app (lessons, homework, results, CBT, live classes and calls, school accounting), plus School Safety, Farmer's Success and Tojumi Health. Turned Figma designs into production screens, integrated REST and GraphQL APIs, and shipped to Google Play and the App Store. From January 2026 I also led Meghee Academy, the company's training arm.</p></div>
+        </div>
+        <div class="exp-row">
+          <div class="when">2025 – present</div>
+          <div><h3>Independent products <small>Founder &amp; sole engineer</small></h3>
+          <p>Wellspring (live on the Microsoft Store), Houseplore, Stitches, UZOYA Space, Handova, MARA and Nearby. I take these from spec to release on my own: product design, database, backend, apps and deployment.</p></div>
+        </div>
+        <div class="exp-row">
+          <div class="when">Apr 2023 – Oct 2023</div>
+          <div><h3>Maringo · Alarrt <small>Flutter Developer Intern · Remote</small></h3>
+          <p>Built features in Flutter and Dart from UI designs, using clean architecture, and tested them with the wider team.</p></div>
+        </div>
+        <div class="exp-row">
+          <div class="when">Feb 2022 – Jan 2023</div>
+          <div><h3>Owerri TechHub <small>Flutter Developer &amp; Technical Instructor · Imo State</small></h3>
+          <p>Wrote and taught Flutter and Dart courses. Built Windows desktop apps with students, including a student app, a timetable app, a translator and a to-do app, and mentored them on architecture and state management.</p></div>
+        </div>
+      </div>
+      <div class="sec-head" style="margin-top:56px"><div><p class="label">Education</p></div></div>
+      <div class="exp">
+        <div class="exp-row">
+          <div class="when">Federal Polytechnic Nekede</div>
+          <div><h3>HND, Electrical &amp; Electronics Engineering <small>Electronics &amp; Telecommunication</small></h3>
+          <p>Also holds an OND in Electrical &amp; Electronics Engineering from the same school.</p></div>
+        </div>
+        <div class="exp-row">
+          <div class="when">2022 – 2023</div>
+          <div><h3>ALX Software Engineering <small>Full-stack programme</small></h3>
+          <p>C, Python, JavaScript, backend and DevOps tracks, including the AirBnB clone series, a files manager and system engineering projects.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="label" style="color:inherit;opacity:.7">Contact</p>
+          <h2 style="margin-top:12px">Have an app that needs to ship?</h2>
+          <p>I'm open to mobile, fintech and platform work, full-time or contract. Tell me what you're building.</p>
+        </div>
+        <div class="links">
+          <button type="button" id="copy-email">anomihekenneth@gmail.com <span id="copy-status">copy</span></button>
+          <a href="https://github.com/anomihe" target="_blank" rel="noopener">github.com/anomihe <span>↗</span></a>
+        </div>
+      </div>
+      <footer><span>© 2026 Kenneth Anomihe</span><span>Built by hand. Numbers come from my git history.</span></footer>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- commit activity (from git log, author = anomihe) ---------- */
+const months = [
+  ["Jun","2025",4],["Jul","2025",14],["Aug","2025",10],["Sep","2025",5],["Oct","2025",0],["Nov","2025",8],
+  ["Dec","2025",3],["Jan","2026",1],["Feb","2026",1],["Mar","2026",1],["Apr","2026",6],["May","2026",72],
+  ["Jun","2026",88],["Jul","2026",114],["Aug","2026",172],["Sep","2026",247],["Oct","2026",291],["Nov","2026",212]
+];
+(function drawChart(){
+  const svg = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
+  const W=900, H=220, L=36, R=8, T=22, B=40, max=300;
+  const pw=(W-L-R)/months.length, y=v=>T+(H-T-B)*(1-v/max);
+  const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;};
+  [0,100,200,300].forEach(v=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:"grid"});el("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},v);});
+  const peak=Math.max(...months.map(m=>m[2]));
+  months.forEach(([m,yr,v],i)=>{
+    const x=L+i*pw+pw*0.18, w=pw*0.64, h=Math.max(v?2:0,(H-T-B)*v/max);
+    el("rect",{x,y:y(0)-h,width:w,height:h,rx:3,class:"bar"+(v===peak?" hi":"")});
+    if(v>=50||v===peak) el("text",{x:x+w/2,y:y(0)-h-6,"text-anchor":"middle",class:"val"},v);
+    el("text",{x:x+w/2,y:H-B+16,"text-anchor":"middle"},m);
+    if(m==="Jun"||i===0) el("text",{x:x+w/2,y:H-B+31,"text-anchor":"middle"},yr);
+  });
+})();
+
+/* ---------- projects ---------- */
+const projects = [
+  {name:"Billway",domain:"Fintech",feature:true,
+   blurb:"A payments super-app for bills, group savings and safe trade. My longest-running project and my most commits anywhere.",
+   points:["Transfers, beneficiaries, wallet funding and virtual cards","Bill payments, gift cards and KYC/BVN checks","Ajo savings circles, vaults and escrow with disputes","Sign in with Apple, PIN and biometric auth"],
+   stack:["Flutter","GetX","Dio","Firebase","Laravel API"],commits:300,when:"Jun 2025 – now",role:"Team"},
+  {name:"KnoxxPay",domain:"Fintech",
+   blurb:"Crypto and naira wallet for buying, selling, swapping and sending crypto, plus bills and virtual accounts.",
+   points:["Buy, sell, convert, swap and withdraw crypto","Virtual accounts, cross-border pay, rewards"],
+   stack:["React Native","Expo 54","Redux Toolkit","RTK Query","EAS"],commits:113,when:"Sep 2025 – Oct 2026",role:"Team of 4"},
+  {name:"NunuPay API",domain:"Fintech",
+   blurb:"The Laravel backend behind a payments app: cards, deposits, gift cards, flights and money requests.",
+   points:["Virtual card issuing and provider webhooks","Deposits, bank lists, OTP and auth sessions"],
+   stack:["Laravel","PHP","MySQL","Webhooks"],commits:62,when:"Nov 2025 – now",role:"Top contributor"},
+  {name:"Bizpaddi",domain:"Fintech",
+   blurb:"Multi-tenant business OS for African SMEs: invoicing with instant reconciliation, payroll, CRM, storefronts and AI staff. I'm building the mobile app.",
+   points:["Pay-as-you-transact wallet and per-seat plans","Virtual-account checkout and webhook reconciliation"],
+   stack:["Flutter","Laravel 12","Multi-tenant SaaS"],commits:25,when:"2026 – now",role:"Mobile lead"},
+  {name:"Bitmonie",domain:"Fintech",
+   blurb:"Crypto exchange app for trading and storing digital assets with naira on-ramps.",
+   points:["Shipped the iOS releases and fixed the signing pipeline","Raised the iOS target to 15.0 and added App Store privacy declarations"],
+   stack:["Flutter","GetX","Firebase"],commits:39,when:"Sep 2025 – Oct 2026",role:"Team"},
+
+  {name:"Malaswap",domain:"Web3",feature:true,
+   blurb:"A decentralised exchange: token swaps, concentrated liquidity, staking, a launchpad and NFTs, with the AMM contracts and the Laravel app around them.",
+   points:["Factory, pair and router AMM contracts in Solidity","Liquidity positions, fee tiers and fee collection","Flexible and fixed-term staking with APR rewards","An MCP server so AI agents can query the exchange"],
+   stack:["Solidity","Laravel","JavaScript","Web3","MCP"],commits:117,when:"Aug – Oct 2026",role:"Core engineer"},
+  {name:"UpScreener Pro",domain:"Web3",
+   blurb:"A crypto screener, wallet and airdrop terminal for DeFi traders.",
+   points:["Live token screener from CoinGecko data","Wallet, staking, airdrops and in-app ads"],
+   stack:["Flutter","Riverpod","web3dart","WalletConnect"],commits:103,when:"May – Jun 2026",role:"Lead"},
+  {name:"Sendiro Wallet",domain:"Web3",
+   blurb:"A multi-chain crypto wallet with a built-in NFT marketplace.",
+   points:["DEX aggregator swaps across chains","Stabilised the iOS build and took it through App Store review"],
+   stack:["Flutter","GetX","web3dart"],commits:19,when:"Feb – Aug 2026",role:"Lead"},
+  {name:"Safevano",domain:"Web3",
+   blurb:"A crypto wallet for the Robinhood Chain ecosystem with swaps, portfolio tracking and token discovery.",
+   points:["Token swap, send and receive","Biometric lock and portfolio view"],
+   stack:["Flutter","Riverpod","go_router","web3dart"],commits:18,when:"Jul – Aug 2026",role:"Team"},
+
+  {name:"UZOYA Space",domain:"Platforms",feature:true,
+   blurb:"One monorepo for a marketplace company: the shopping app, a logistics app, a web control room, an admin app and the shared backend.",
+   points:["Logistics app with company, rider and customer modes","Next.js control room for logistics companies","Jaspr marketplace website and corporate site","One Serverpod backend and generated client for every app"],
+   stack:["Flutter","Serverpod","Next.js","Jaspr","PostgreSQL"],commits:131,when:"Jul 2025 – now",role:"Lead committer"},
+  {name:"Houseplore",domain:"Platforms",
+   blurb:"A real-estate app that connects buyers and renters straight to owners, with no agents in between.",
+   points:["Listings, search, viewings and reviews","Real-time chat, roommate matching, video calls via LiveKit"],
+   stack:["Flutter","Serverpod","PostgreSQL","LiveKit","Jaspr"],commits:108,when:"Nov 2025 – Sep 2026",role:"Solo"},
+  {name:"Stitches",domain:"Platforms",
+   blurb:"A marketplace for custom tailoring. Customers share measurements and order; every tailor gets their own website on a subdomain.",
+   points:["Mobile, desktop and web apps from one Flutter codebase","Server-rendered tailor sites in Jaspr, deployed with Docker"],
+   stack:["Flutter","Serverpod","Jaspr","Docker","DigitalOcean"],commits:30,when:"Apr – Aug 2026",role:"Solo"},
+  {name:"Handova",domain:"Platforms",
+   blurb:"Errands, handed over safely. Post an errand, a verified runner nearby picks it up.",
+   points:["Four errand types with budgets and fees","Runner mode with nearby open errands"],
+   stack:["Flutter","Riverpod","Supabase"],commits:null,when:"Nov 2026",role:"Solo"},
+  {name:"MARA",domain:"Platforms",
+   blurb:"Two apps on one backend: a business app for owners and staff, and a customer app to book and join a queue without an account.",
+   points:["Bookings, live queues and staff roles"],
+   stack:["Flutter","Riverpod","Supabase"],commits:1,when:"Sep 2026",role:"Solo"},
+  {name:"Nearby",domain:"Platforms",
+   blurb:"\"What's near me?\" Places and events ranked by distance, with a search radius that starts small and grows on request.",
+   points:["PostGIS geo queries and a Places proxy in Edge Functions"],
+   stack:["Flutter","Riverpod","Supabase","PostGIS","Google Maps"],commits:9,when:"Sep – Oct 2026",role:"Solo"},
+
+  {name:"Cloudnotte",domain:"EdTech",feature:true,
+   blurb:"A school operating system for admins, teachers, students and parents. I built and maintained the mobile app for 19 months.",
+   points:["Create or join a school space, with roles for admins, teachers and students","Lesson notes, homework submissions, CBT exams and result broadsheets","Live classes and in-app calls over LiveKit and Socket.IO","School fees, debtors and expenses, plus an AI study helper"],
+   stack:["Flutter","Provider","GraphQL","LiveKit","Socket.IO","Paystack"],commits:null,ship:"Play Store · App Store",when:"Aug 2024 – Mar 2026",role:"Meghee"},
+  {name:"School Safety",domain:"EdTech",
+   blurb:"Campus safety app for Cloudnotte schools. Staff sign students and staff in and out by scanning ID cards, and parents get a safe child pickup flow.",
+   points:["Barcode and ID card scanning for sign-in and sign-out","Child pickup with location checks and a staff view","In-app calls and push alerts, added in 2026"],
+   stack:["Flutter","Provider","GraphQL","mobile_scanner","Geolocator"],commits:8,ship:"Play Store",when:"Oct 2024 – May 2025",role:"Sole committer"},
+  {name:"Pass CBT",domain:"EdTech",
+   blurb:"Cloudnotte's exam practice platform at pass.cloudnotte.com. Nigerian students sit timed JAMB and WAEC past questions, review corrections and compete on a daily leaderboard.",
+   points:["Timed CBT practice, corrections and exam history","CBT centres, competitions, payments and an admin console"],
+   stack:["Next.js","React","Docker"],commits:null,ship:"Live web",when:"2025 – 2026",role:"Cloudnotte team"},
+  {name:"Farmer's Success",domain:"EdTech",
+   blurb:"An agritech app for farmers. I took over the existing codebase on my own and kept it shipping.",
+   points:["GraphQL API integration and production fixes","Took it through Play Store closed testing to production"],
+   stack:["Flutter","GraphQL"],commits:null,ship:"Play Store",when:"Aug 2024 – Jan 2025",role:"Solo maintainer"},
+  {name:"Tojumi Health",domain:"EdTech",
+   blurb:"A health app built from Figma designs against the product requirements.",
+   points:["New features from Figma, wired to REST APIs"],
+   stack:["Flutter","REST"],commits:null,ship:"Play Store",when:"Jan – Mar 2025",role:"Meghee"},
+
+  {name:"Wellspring",domain:"Consumer",feature:true,
+   blurb:"Live on the Microsoft Store. A faith community app: Bible groups, live quizzes, reading plans with streaks, devotions and treasure hunts with rewards.",
+   points:["Live group quizzes and per-plan reading streaks","Church verification and a light social feed","Schema, RLS policies and cron jobs in Supabase","Store assets for Play, App Store and Windows"],
+   stack:["Flutter","Supabase","Firebase","Edge Functions"],commits:126,when:"Sep – Nov 2026",role:"Solo"},
+  {name:"Televoris",domain:"Consumer",
+   blurb:"Turn an idea into a script and a cinematic AI video. Chat, edit the script, generate scene by scene, then share.",
+   points:["Flutter app on the live API","Next.js web and admin with Solana plan payments"],
+   stack:["Flutter","Provider","Next.js","Solana"],commits:25,when:"Oct – Nov 2026",role:"Mobile lead"},
+  {name:"Rick Development Portal",domain:"Consumer",
+   blurb:"The official mobile portal for Rick Development Ltd's clients and services.",
+   points:["Generated API views from a unified Postman collection"],
+   stack:["Flutter","Firebase"],commits:22,when:"Apr – Jun 2026",role:"Team"}
+];
+
+/* cover art: real logos from each repo, real screens where the repo has them */
+const covers = {
+  "Billway":{t:"logo",src:"billway.png"},
+  "KnoxxPay":{t:"logo square",src:"knoxxpay.png"},
+  "NunuPay API":{t:"logo",src:"nunupay.png"},
+  "Bizpaddi":{t:"photo",src:"bizpaddi.png"},
+  "Bitmonie":{t:"logo square zoom",src:"bitmonie.png"},
+  "Malaswap":{t:"logo square",src:"malaswap-icon.png"},
+  "UpScreener Pro":{t:"logo square",src:"upscreener.jpg"},
+  "Sendiro Wallet":{t:"logo square",src:"sendiro.png"},
+  "Safevano":{t:"logo",src:"safevano.png"},
+  "UZOYA Space":{t:"logo square",src:"uzoya.png"},
+  "Houseplore":{t:"logo square",src:"houseplore.png"},
+  "Stitches":{t:"logo square",src:"stitches.png"},
+  "MARA":{t:"phones",src:["mara-1.jpg","mara-2.jpg","mara-3.jpg"],bg:"linear-gradient(160deg,#6A2C4C,#2E1222)"},
+  "Nearby":{t:"photo",src:"nearby.jpg"},
+  "Wellspring":{t:"phones",src:["ws-02_home_flame_on.png","ws-06_games_hub.png","ws-04_home_dark.png"]},
+  "Televoris":{t:"photo",src:"televoris-web.jpg"},
+  "Cloudnotte":{t:"logo",src:"cloudnotte.png"},
+  "School Safety":{t:"photo",src:"school-safety.jpg"},
+  "Pass CBT":{t:"logo",src:"pass-cbt.png"},
+  "Rick Development Portal":{t:"logo",src:"rickdev.png"}
+};
+/* live sites, checked reachable on 29 Nov 2026 */
+const sites = {
+  "Billway":"https://billwayhq.com",
+  "KnoxxPay":"https://knoxxpay.com",
+  "NunuPay API":"https://nunupay.ng",
+  "Bitmonie":"https://bitmonie.com",
+  "Bizpaddi":"https://bizpaddi.com",
+  "Malaswap":"https://malaswap.com",
+  "UpScreener Pro":"https://upscreener.com",
+  "Sendiro Wallet":"https://www.sendirowallet.com",
+  "Safevano":"https://safevano.com",
+  "UZOYA Space":"https://www.uzoyaspace.com",
+  "Televoris":"https://televoris.com",
+  "Cloudnotte":"https://cloudnotte.com",
+  "Pass CBT":"https://pass.cloudnotte.com",
+  "Rick Development Portal":"https://rickdevelopment.com"
+};
+function visit(p){
+  const u = sites[p.name];
+  return u ? `<a class="visit" href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/,"")} <span aria-hidden="true">↗</span></a>` : "";
+}
+function cover(p){
+  const c = covers[p.name];
+  if (!c) return `<div class="cover logo" aria-hidden="true"><span class="label">${esc(p.name)}</span></div>`;
+  const imgs = [].concat(c.src).map((s,i) => `<img src="images/${s}" alt="${i?"":esc(p.name)+(c.t.startsWith("logo")?" logo":" screenshot")}" loading="lazy">`).join("");
+  return `<div class="cover ${c.t}"${c.bg ? ` style="--phone-bg:${c.bg}"` : ""}>${imgs}</div>`;
+}
+
+const grid = document.getElementById("projects");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const label = {Fintech:"Fintech",Web3:"Web3",Platforms:"Platform",EdTech:"EdTech",Consumer:"Consumer"};
+function render(filter){
+  grid.innerHTML = projects.filter(p => filter==="all" || p.domain===filter).map(p => `
+    <article class="card${p.feature && filter==="all" ? " feature" : ""}">
+      ${cover(p)}
+      <div class="card-top"><h3>${esc(p.name)}</h3><span class="domain">${label[p.domain]}</span></div>
+      <p>${esc(p.blurb)}</p>
+      <ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      ${visit(p)}
+      <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+      <div class="meta"><span>${esc(p.when)} · ${esc(p.role)}</span><span>${p.commits ? `<b>${p.commits}</b> commits` : esc(p.ship || "in build")}</span></div>
+    </article>`).join("");
+}
+render("all");
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  render(b.dataset.f);
+}));
+
+/* ---------- copy email ---------- */
+document.getElementById("copy-email").addEventListener("click", async e => {
+  const s = document.getElementById("copy-status"), addr = "anomihekenneth@gmail.com";
+  try { await navigator.clipboard.writeText(addr); s.textContent = "copied"; }
+  catch { location.href = "mailto:" + addr; }
+  setTimeout(() => s.textContent = "copy", 1800);
+});
+</script>
+</body>
+</html>
