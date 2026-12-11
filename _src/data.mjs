@@ -14,7 +14,7 @@ export const SITE = {
   cv: "/Anomihe_Nmesoma_Kenneth_Resume.pdf",
   location: "Nigeria",
   updated: "2026-12-10",
-  bio: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a software engineer in Nigeria who specialises in Flutter mobile development and API integration. Over about four and a half years he has built and shipped fintech, Web3, EdTech and marketplace apps to the App Store, Google Play and the Microsoft Store.",
+  bio: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a software engineer in Nigeria who specialises in Flutter mobile development and API integration, and the co-founder of UZOYA Space. Over about four and a half years he has built and shipped fintech, Web3, EdTech and marketplace apps to the App Store, Google Play and the Microsoft Store.",
 };
 
 // Monthly commits authored by Kenneth across all local repos (git log --author=anomihe)
@@ -126,18 +126,18 @@ export const PROJECTS = [
   },
   {
     slug: "uzoya-space", name: "UZOYA Space", domain: "platforms", featured: true,
-    tagline: "One codebase for a marketplace company: shopping, logistics and admin.",
-    summary: "A Flutter marketplace, a logistics app, Next.js portals and a Serverpod backend in one monorepo.",
-    role: "Lead committer", period: "Jul 2025 – present", platforms: "Android, iOS, web",
+    tagline: "The company I co-founded: the UZOYA marketplace app, the UZOYA Logistics app and the platform behind them.",
+    summary: "I co-founded UZOYA Space and lead its engineering: a Flutter marketplace, the UZOYA Logistics app, Next.js portals and a Serverpod backend in one monorepo.",
+    role: "Co-founder and lead developer", company: "UZOYA SPACE LIMITED", period: "Jul 2025 – present", platforms: "Android, iOS, web",
     stack: ["Flutter", "Dart", "Serverpod", "PostgreSQL", "Redis", "Next.js", "Jaspr", "Docker"],
     commits: 131, status: "Live",
     links: [{ label: "uzoyaspace.com", href: "https://www.uzoyaspace.com" }, { label: "Logistics portal", href: "https://logistics.uzoyaspace.com" }],
     visual: { type: "logo", img: { src: "uzoya.png", w: 256, h: 256, alt: "UZOYA Space logo" }, full: true },
-    problem: "UZOYA Space runs a marketplace and a logistics service. Customers, riders, logistics companies and the internal team each need their own app, but they all share the same orders and data.",
+    problem: "UZOYA Space (UZOYA SPACE LIMITED) is a company I co-founded. It runs the UZOYA marketplace, where people buy and sell, and UZOYA Logistics, a delivery service. Customers, riders, logistics companies and the internal team each need their own app, but they all share the same orders and data.",
     did: [
-      "I'm the largest contributor to the monorepo, with 131 commits.",
-      "Worked on the Flutter marketplace app for Android, iOS and web.",
-      "Worked on the logistics app, which switches between company, rider and customer modes.",
+      "Co-founded the company and lead its engineering. I'm the largest contributor to the monorepo, with 131 commits.",
+      "Built the UZOYA marketplace app in Flutter for Android, iOS and web.",
+      "Built the UZOYA Logistics app, which switches between company, rider and customer modes.",
       "Worked on the Next.js control room for logistics companies and the internal admin.",
       "Built and deployed the UZOYA Space web platform, including custom domain and DNS setup.",
       "Used one Serverpod backend and a generated Dart client shared by every Dart and Flutter app.",
@@ -292,6 +292,10 @@ export const PROJECTS = [
 ];
 
 export const EXPERIENCE = [
+  { org: "UZOYA Space", title: "Co-founder and lead developer", where: "Nigeria", when: "Jul 2025 – present",
+    text: "Co-founder of UZOYA SPACE LIMITED, which runs the UZOYA marketplace and UZOYA Logistics. I lead engineering across every app.",
+    points: ["Built the UZOYA marketplace app and the UZOYA Logistics app (company, rider and customer modes) in Flutter.", "Built the logistics control room and internal admin in Next.js, and the marketplace website in Jaspr.", "Run one Serverpod backend shared by every app, and deployed the web platform."],
+    tech: ["Flutter", "Serverpod", "Next.js", "Jaspr", "PostgreSQL"], link: "/projects/uzoya-space/" },
   { org: "Rick Development", title: "Software Engineer / Flutter Developer", where: "Remote", when: "Jun 2025 – present",
     text: "Client projects across fintech and Web3: Billway, KnoxxPay, Bitmonie, Safevano, Sendiro, NunuPay, Malaswap, UpScreener, Televoris and Bizpaddi.",
     points: ["Built transfers, virtual cards, KYC/BVN and Sign in with Apple on Billway.", "Worked in React Native on KnoxxPay and delivered its iOS builds through Codemagic.", "Took Bitmonie and Sendiro through App Store submission and review.", "Ran App Store and Play Store release pipelines across several client Apple Developer organisations."],
@@ -301,7 +305,7 @@ export const EXPERIENCE = [
     points: ["Turned Figma designs into production screens and integrated REST and GraphQL APIs.", "Built real-time features: live classes, in-app calls and notifications.", "Shipped releases to Google Play and the App Store.", "From January 2026, also led Meghee Academy, the company's training arm."],
     tech: ["Flutter", "Provider", "GraphQL", "LiveKit", "Socket.IO"] },
   { org: "Independent products", title: "Founder and sole developer", where: "Nigeria", when: "2025 – present",
-    text: "Wellspring (live on the Microsoft Store), Houseplore, Stitches, UZOYA Space, MARA, Nearby and Handova, taken from idea to release on my own.",
+    text: "Wellspring (live on the Microsoft Store), Houseplore, Stitches, MARA, Nearby and Handova, taken from idea to release on my own.",
     points: ["Product design, database, backend, apps and deployment.", "Full-stack Dart with Serverpod and Jaspr, and Supabase backends."],
     tech: ["Flutter", "Serverpod", "Supabase", "Jaspr", "Docker"] },
   { org: "Maringo", title: "Flutter Developer Intern", where: "Remote", when: "Aug – Oct 2023",

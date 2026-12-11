@@ -27,12 +27,18 @@ const person = {
   address: { "@type": "PostalAddress", addressCountry: "NG" },
   homeLocation: { "@type": "Country", name: "Nigeria" },
   nationality: { "@type": "Country", name: "Nigeria" },
-  worksFor: { "@type": "Organization", name: "Rick Development", url: "https://rickdevelopment.com" },
+  worksFor: [{ "@type": "Organization", name: "Rick Development", url: "https://rickdevelopment.com" }, { "@id": SITE.url + "/#uzoya" }],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "Federal Polytechnic Nekede" }, { "@type": "EducationalOrganization", name: "ALX Software Engineering" }],
   hasOccupation: { "@type": "Occupation", name: "Flutter Mobile Developer", occupationLocation: { "@type": "Country", name: "Nigeria" }, skills: "Flutter, Dart, mobile app development, API integration, REST, GraphQL, Firebase, Supabase" },
   knowsAbout: ["Flutter", "Dart", "Mobile application development", "Cross-platform app development", "API integration", "REST APIs", "GraphQL", "Firebase", "Supabase", "Serverpod", "React Native", "Riverpod", "Provider", "GetX", "App Store and Google Play publishing", "Fintech apps", "Web3 wallets"],
   subjectOf: { "@type": "DigitalDocument", name: "CV of Anomihe Nmesoma Kenneth", url: abs(SITE.cv), encodingFormat: "application/pdf" },
   sameAs,
+};
+const uzoya = {
+  "@type": "Organization", "@id": SITE.url + "/#uzoya", name: "UZOYA Space", legalName: "UZOYA SPACE LIMITED", alternateName: ["UZOYA", "Uzoya Space", "UZOYA Logistics", "UZOYA Marketplace"],
+  url: "https://www.uzoyaspace.com", logo: SITE.url + "/images/uzoya.png", sameAs: ["https://www.uzoyaspace.com", "https://logistics.uzoyaspace.com"],
+  description: "UZOYA Space runs the UZOYA marketplace app and UZOYA Logistics, a delivery service with company, rider and customer apps.",
+  founder: { "@id": SITE.url + "/#person" }, address: { "@type": "PostalAddress", addressCountry: "NG" },
 };
 const website = { "@type": "WebSite", "@id": SITE.url + "/#website", url: SITE.url + "/", name: "Kenneth Anomihe", alternateName: SITE.fullName, inLanguage: "en", publisher: { "@id": personId } };
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })) });
@@ -240,6 +246,7 @@ function home() {
       </div>
       <dl class="facts">
         <div><dt>Role</dt><dd>Flutter Mobile Developer</dd></div>
+        <div><dt>Co-founder</dt><dd><a href="/projects/uzoya-space/">UZOYA Space</a></dd></div>
         <div><dt>Level</dt><dd>Intermediate / mid-level</dd></div>
         <div><dt>Experience</dt><dd>About 4.5 years</dd></div>
         <div><dt>Based in</dt><dd>Nigeria</dd></div>
@@ -305,7 +312,7 @@ function home() {
       ${EXPERIENCE.map((e) => `<li class="t-item">
         <p class="t-when"><span>${esc(e.when)}</span><span>${esc(e.where)}</span></p>
         <div>
-          <h3>${esc(e.org)}<small>${esc(e.title)}</small></h3>
+          <h3>${e.link ? `<a href="${e.link}" style="color:inherit">${esc(e.org)}</a>` : esc(e.org)}<small>${esc(e.title)}</small></h3>
           <p>${esc(e.text)}</p>
           ${e.points.length ? `<ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           <div class="chips">${e.tech.map(chip).join("")}</div>
@@ -331,7 +338,7 @@ ${contactBlock()}`;
     path: "/", current: "/",
     title: "Kenneth Anomihe | Flutter Developer & Software Engineer in Nigeria",
     description: "Meet Kenneth Anomihe, also known as Anomihe Nmesoma Kenneth, a Flutter Mobile Developer and Software Engineer from Nigeria specialising in mobile application development, Flutter, Dart and API integration.",
-    graph: [website, person, { "@type": "ProfilePage", "@id": SITE.url + "/#profile", url: SITE.url + "/", name: "Kenneth Anomihe, Flutter Developer and Software Engineer", isPartOf: { "@id": website["@id"] }, mainEntity: { "@id": personId }, dateModified: SITE.updated, inLanguage: "en" }],
+    graph: [website, person, uzoya, { "@type": "ProfilePage", "@id": SITE.url + "/#profile", url: SITE.url + "/", name: "Kenneth Anomihe, Flutter Developer and Software Engineer", isPartOf: { "@id": website["@id"] }, mainEntity: { "@id": personId }, dateModified: SITE.updated, inLanguage: "en" }],
     body,
   });
 }
@@ -352,6 +359,7 @@ function about() {
       <p>I'm a software engineer with about four and a half years of experience building mobile apps. Flutter and Dart are my main tools, and I've also worked in React Native. I care about apps that feel fast, look right on every screen and keep working when the network doesn't.</p>
       <p>I started out teaching. At Owerri TechHub I designed Flutter and Dart courses and built Windows desktop apps with my students. After internships at Alarrt and Maringo, I joined Meghee, where I spent 19 months on Cloudnotte, a school management app used by admins, teachers, students and parents. From January 2026 I also led Meghee Academy, the company's training arm.</p>
       <p>Since June 2025 I've worked with Rick Development on client apps in fintech and Web3, including Billway, KnoxxPay, Bitmonie, Safevano and Sendiro. A lot of that work is the part users never see: KYC, payments, wallet flows, iOS signing, and getting builds through App Store review.</p>
+      <p>I'm also the co-founder of <a href="/projects/uzoya-space/">UZOYA Space</a> (UZOYA SPACE LIMITED), which runs the UZOYA marketplace and UZOYA Logistics. I lead its engineering: the marketplace app, the logistics app for companies, riders and customers, the web portals and the shared backend.</p>
       <p>Outside client work I build my own products. Wellspring, a community Bible app, is live on the Microsoft Store. Houseplore, Stitches and MARA are full products I designed and built on my own, from the database up.</p>
 
       <h2>What I'm good at</h2>
@@ -384,6 +392,7 @@ function about() {
         <div><dt>Also known as</dt><dd>Kenneth Anomihe, Nmesoma Anomihe</dd></div>
         <div><dt>Role</dt><dd>Flutter Mobile Developer and Software Engineer</dd></div>
         <div><dt>Based in</dt><dd>Nigeria</dd></div>
+        <div><dt>Co-founder</dt><dd>UZOYA Space</dd></div>
         <div><dt>Currently</dt><dd>Rick Development (remote)</dd></div>
       </dl>
       <a class="btn primary" href="mailto:${SITE.email}">Email me</a>
@@ -396,7 +405,7 @@ ${contactBlock("about-contact")}`;
     path: "/about/", current: "/about/",
     title: "About Kenneth Anomihe (Anomihe Nmesoma Kenneth) | Flutter Developer",
     description: "About Anomihe Nmesoma Kenneth (Kenneth Anomihe), a Flutter mobile developer and software engineer in Nigeria: background, skills, education and CV.",
-    graph: [website, person, { "@type": "ProfilePage", url: abs("/about/"), name: "About Kenneth Anomihe", mainEntity: { "@id": personId }, isPartOf: { "@id": website["@id"] }, dateModified: SITE.updated }, crumbs([["Home", "/"], ["About", "/about/"]])],
+    graph: [website, person, uzoya, { "@type": "ProfilePage", url: abs("/about/"), name: "About Kenneth Anomihe", mainEntity: { "@id": personId }, isPartOf: { "@id": website["@id"] }, dateModified: SITE.updated }, crumbs([["Home", "/"], ["About", "/about/"]])],
     body,
   });
 }
@@ -486,9 +495,9 @@ function caseStudy(p, i) {
   const img = p.visual?.img || p.visual?.imgs?.[0];
   return page({
     path, current: "/projects/", ogType: "article",
-    title: `${p.name} case study | Kenneth Anomihe, ${p.stack[0] === "React Native" ? "Mobile" : p.stack[0] === "Laravel" ? "Software" : "Flutter"} Developer`,
-    description: `${p.tagline} ${p.role === "Sole developer" ? "Designed and built" : "Case study of my work"} by Kenneth Anomihe: ${p.stack.slice(0, 3).join(", ")}.`.slice(0, 300),
-    graph: [website, person, {
+    title: p.slug === "uzoya-space" ? "UZOYA Space: Marketplace & Logistics Apps | Co-founder Kenneth Anomihe" : `${p.name} case study | Kenneth Anomihe, ${p.stack[0] === "React Native" ? "Mobile" : p.stack[0] === "Laravel" ? "Software" : "Flutter"} Developer`,
+    description: p.slug === "uzoya-space" ? "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is the co-founder of UZOYA Space and built the UZOYA marketplace app, the UZOYA Logistics app and the platform behind them in Flutter and Serverpod." : `${p.tagline} ${p.role === "Sole developer" ? "Designed and built" : "Case study of my work"} by Kenneth Anomihe: ${p.stack.slice(0, 3).join(", ")}.`.slice(0, 300),
+    graph: [website, person, ...(p.slug === "uzoya-space" ? [uzoya] : []), {
       "@type": "CreativeWork", "@id": abs(path) + "#work", url: abs(path), name: `${p.name} case study`, headline: `${p.name}: ${p.tagline}`,
       description: p.summary, author: { "@id": personId }, creator: { "@id": personId }, inLanguage: "en", dateModified: SITE.updated,
       keywords: p.stack.join(", "), ...(img ? { image: abs("/images/" + img.src) } : {}),
