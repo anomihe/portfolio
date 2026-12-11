@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://anomihe.vercel.app/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
+  <url><loc>https://anomihe.vercel.app/about/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/wellspring/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/billway/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/cloudnotte/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/knoxxpay/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/uzoya-space/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/stitches/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/houseplore/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/school-safety/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/malaswap/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/upscreener/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/mara/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anomihe.vercel.app/projects/safevano/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
 </urlset>
