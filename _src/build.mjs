@@ -120,7 +120,7 @@ function footer() {
     <div class="foot-grid">
       <div>
         <a class="brand" href="/"><span class="mark" aria-hidden="true">K<i>A</i></span>Kenneth Anomihe</a>
-        <p>Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe. Software engineer and Flutter mobile developer based in Nigeria, open to remote and international roles.</p>
+        <p>Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe and Nmesoma Kenneth. Software engineer and Flutter mobile developer based in Nigeria, open to remote and international roles.</p>
       </div>
       <div>
         <h2>Site</h2>
@@ -245,6 +245,8 @@ function home() {
         <p style="margin-top:22px"><a class="link-arrow" href="/about/">More about me and my CV ${ICON.arrow}</a></p>
       </div>
       <dl class="facts">
+        <div><dt>Full name</dt><dd>Anomihe Nmesoma Kenneth</dd></div>
+        <div><dt>Also known as</dt><dd>Nmesoma Kenneth, Nmesoma Anomihe</dd></div>
         <div><dt>Role</dt><dd>Flutter Mobile Developer</dd></div>
         <div><dt>Co-founder</dt><dd><a href="/projects/uzoya-space/">UZOYA Space</a></dd></div>
         <div><dt>Level</dt><dd>Intermediate / mid-level</dd></div>
@@ -350,7 +352,7 @@ function about() {
     <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">About</li></ol>
     <p class="eyebrow">About</p>
     <h1 style="margin-top:12px">About Kenneth Anomihe</h1>
-    <p class="lede">Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe or Nmesoma Anomihe. A software engineer in Nigeria who specialises in Flutter mobile development.</p>
+    <p class="lede">Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe, Nmesoma Kenneth or Nmesoma Anomihe. A software engineer in Nigeria who specialises in Flutter mobile development.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0">
@@ -389,7 +391,7 @@ function about() {
       <span class="mark" aria-hidden="true">K<i>A</i></span>
       <dl>
         <div><dt>Full name</dt><dd>Anomihe Nmesoma Kenneth</dd></div>
-        <div><dt>Also known as</dt><dd>Kenneth Anomihe, Nmesoma Anomihe</dd></div>
+        <div><dt>Also known as</dt><dd>Kenneth Anomihe, Nmesoma Kenneth, Nmesoma Anomihe, Anomihe Nmesoma</dd></div>
         <div><dt>Role</dt><dd>Flutter Mobile Developer and Software Engineer</dd></div>
         <div><dt>Based in</dt><dd>Nigeria</dd></div>
         <div><dt>Co-founder</dt><dd>UZOYA Space</dd></div>

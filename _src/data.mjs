@@ -6,14 +6,14 @@ export const SITE = {
   url: "https://anomihe.vercel.app",
   name: "Kenneth Anomihe",
   fullName: "Anomihe Nmesoma Kenneth",
-  altNames: ["Kenneth Anomihe", "Nmesoma Anomihe", "Anomihe Nmesoma"],
+  altNames: ["Kenneth Anomihe", "Nmesoma Anomihe", "Anomihe Nmesoma", "Nmesoma Kenneth", "Kenneth Nmesoma Anomihe", "Anomihe Kenneth Nmesoma", "Nmesoma Kenneth Anomihe"],
   jobTitle: "Flutter Mobile Developer and Software Engineer",
   email: "anomihekenneth@gmail.com",
   github: "https://github.com/anomihe",
   linkedin: "", // add your LinkedIn URL here to show it everywhere
   cv: "/Anomihe_Nmesoma_Kenneth_Resume.pdf",
   location: "Nigeria",
-  updated: "2026-12-10",
+  updated: "2026-12-13",
   bio: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a software engineer in Nigeria who specialises in Flutter mobile development and API integration, and the co-founder of UZOYA Space. Over about four and a half years he has built and shipped fintech, Web3, EdTech and marketplace apps to the App Store, Google Play and the Microsoft Store.",
 };
 
