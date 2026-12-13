@@ -10,6 +10,7 @@ export const SITE = {
   jobTitle: "Flutter Mobile Developer and Software Engineer",
   email: "anomihekenneth@gmail.com",
   github: "https://github.com/anomihe",
+  whatsapp: "2348157150187", whatsappLabel: "+234 815 715 0187",
   linkedin: "", // add your LinkedIn URL here to show it everywhere
   cv: "/Anomihe_Nmesoma_Kenneth_Resume.pdf",
   location: "Nigeria",

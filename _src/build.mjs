@@ -22,7 +22,7 @@ const sameAs = [SITE.github, SITE.linkedin].filter(Boolean);
 const person = {
   "@type": "Person", "@id": personId,
   name: SITE.fullName, alternateName: SITE.altNames, givenName: "Kenneth", familyName: "Anomihe", additionalName: "Nmesoma",
-  url: SITE.url + "/", email: "mailto:" + SITE.email, jobTitle: SITE.jobTitle,
+  url: SITE.url + "/", email: "mailto:" + SITE.email, telephone: "+" + SITE.whatsapp, jobTitle: SITE.jobTitle,
   description: SITE.bio,
   address: { "@type": "PostalAddress", addressCountry: "NG" },
   homeLocation: { "@type": "Country", name: "Nigeria" },
@@ -128,7 +128,7 @@ function footer() {
       </div>
       <div>
         <h2>Contact</h2>
-        <ul><li><a href="mailto:${SITE.email}">Email</a></li><li><a href="${SITE.github}" rel="me">GitHub</a></li>${SITE.linkedin ? `<li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>` : ""}<li><a href="${SITE.cv}" download>Download CV (PDF)</a></li></ul>
+        <ul><li><a href="mailto:${SITE.email}">Email</a></li><li><a href="https://wa.me/${SITE.whatsapp}" rel="noopener">WhatsApp</a></li><li><a href="${SITE.github}" rel="me">GitHub</a></li>${SITE.linkedin ? `<li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>` : ""}<li><a href="${SITE.cv}" download>Download CV (PDF)</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><span>© 2026 Anomihe Nmesoma Kenneth</span><span>Built as static HTML, hosted on Vercel</span></div>
@@ -177,11 +177,11 @@ function contactBlock(id = "contact") {
       <div>
         <p class="eyebrow">Contact</p>
         <h2 id="${id}-h">Let's build something people rely on.</h2>
-        <p>I'm open to remote and international roles in Flutter and mobile development, and to freelance projects. The quickest way to reach me is email. I read every message.</p>
+        <p>I'm open to remote and international roles in Flutter and mobile development, and to freelance projects. The quickest way to reach me is email or WhatsApp. I read every message.</p>
       </div>
       <div class="c-links">
         <a class="c-link" href="mailto:${SITE.email}"><span>Email me<small>${SITE.email}</small></span><span class="go">Write ↗</span></a>
-        <button class="c-link" type="button" data-copy="${SITE.email}"><span>Copy email address<small>Paste it into any mail app</small></span><span class="go">Copy</span></button>
+        <a class="c-link" href="https://wa.me/${SITE.whatsapp}" rel="noopener"><span>WhatsApp<small>${SITE.whatsappLabel}</small></span><span class="go">Chat ↗</span></a>
         <a class="c-link" href="${SITE.github}" rel="me"><span>GitHub<small>github.com/anomihe</small></span><span class="go">Open ↗</span></a>
         ${SITE.linkedin ? `<a class="c-link" href="${SITE.linkedin}" rel="me"><span>LinkedIn<small>${esc(SITE.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</small></span><span class="go">Open ↗</span></a>` : ""}
         <a class="c-link" href="/about/#cv"><span>Read my CV<small>View it here, then download the PDF</small></span><span class="go">View →</span></a>
