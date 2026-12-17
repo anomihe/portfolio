@@ -7,15 +7,15 @@ export const SITE = {
   name: "Kenneth Anomihe",
   fullName: "Anomihe Nmesoma Kenneth",
   altNames: ["Kenneth Anomihe", "Nmesoma Anomihe", "Anomihe Nmesoma", "Nmesoma Kenneth", "Kenneth Nmesoma Anomihe", "Anomihe Kenneth Nmesoma", "Nmesoma Kenneth Anomihe"],
-  jobTitle: "Flutter Mobile Developer and Software Engineer",
+  jobTitle: "Full-Stack & Mobile Software Engineer",
   email: "anomihekenneth@gmail.com",
   github: "https://github.com/anomihe",
   whatsapp: "2348157150187", whatsappLabel: "+234 815 715 0187",
   linkedin: "", // add your LinkedIn URL here to show it everywhere
   cv: "/Anomihe_Nmesoma_Kenneth_Resume.pdf",
   location: "Nigeria",
-  updated: "2026-12-13",
-  bio: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a software engineer in Nigeria who specialises in Flutter mobile development and API integration, and the co-founder of UZOYA Space. Over about four and a half years he has built and shipped fintech, Web3, EdTech and marketplace apps to the App Store, Google Play and the Microsoft Store.",
+  updated: "2026-12-17",
+  bio: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a full-stack and mobile software engineer in Nigeria and the co-founder of UZOYA Space. Over 4.5+ years he has built fintech, payments, Web3 and edtech products across iOS, Android, web and Windows in Dart, TypeScript, JavaScript and PHP, and he is open to remote work including AI code evaluation.",
 };
 
 // Monthly commits authored by Kenneth across all local repos (git log --author=anomihe)
@@ -35,6 +35,26 @@ export const DOMAINS = {
 
 // img: { src, w, h } ; logo: true means a brand mark shown on a tile
 export const PROJECTS = [
+  {
+    slug: "dandoev", name: "DandoEv", domain: "platforms", featured: true,
+    tagline: "A React Native app for a logistics startup's riders, live on the App Store and Google Play.",
+    summary: "My featured recent project: a React Native rider app with maps, electric-bike financing and payments, on a backend I chose to host on AWS.",
+    role: "Mobile & full-stack developer", period: "Nov – Dec 2026", platforms: "Android, iOS",
+    stack: ["React Native", "Expo", "TypeScript", "expo-location", "Next.js", "Prisma", "PostgreSQL", "AWS"],
+    commits: 167, status: "On the App Store and Google Play",
+    links: [],
+    visual: { type: "logo", img: { src: "dandoev.png", w: 300, h: 275, alt: "DandoEv logo" } },
+    problem: "DandoEv is a logistics startup that puts delivery riders on electric bikes they can pay for over time. Riders need one app to browse bikes, apply, get verified, pay daily, weekly or monthly, and keep track of what they owe.",
+    did: [
+      "Built the rider app in React Native (Expo) with integrated map and location features.",
+      "Evaluated server options and chose AWS to host the app's backend, then deployed and ran it there.",
+      "Built rider flows for choosing a bike and payment plan, KYC and guarantor details, wallet top-ups, a payment calendar and push notifications.",
+      "Worked on the admin side for compliance reviews, payments and money in and out, with Paystack and direct debit.",
+      "Presented the app to the team while building it, and deployed it to the Apple App Store and Google Play.",
+      "Wrote 167 of the project's 374 commits.",
+    ],
+    notes: "The mobile app is Expo-based React Native with TypeScript. The backend is a Next.js app with Prisma and PostgreSQL, running on AWS behind nginx, with scheduled daily jobs for payment collection and notifications by push, SMS and email.",
+  },
   {
     slug: "wellspring", name: "Wellspring", domain: "consumer", featured: true,
     tagline: "A Bible app built around community, live now on the Microsoft Store.",
@@ -146,7 +166,7 @@ export const PROJECTS = [
     notes: "Keeping every app in one repo with a shared generated client means a model change in the backend shows up as a type error in every app straight away. Postgres and Redis run in Docker for development.",
   },
   {
-    slug: "stitches", name: "Stitches", domain: "platforms", featured: true,
+    slug: "stitches", name: "Stitches", domain: "platforms",
     tagline: "A full-stack Dart platform for tailors, vendors and their customers.",
     summary: "Flutter app, Serverpod backend and Jaspr web in one Dart monorepo, deployed with Docker on DigitalOcean.",
     role: "Sole developer", period: "Apr – Aug 2026", platforms: "Android, iOS, web, desktop",
@@ -293,42 +313,40 @@ export const PROJECTS = [
 ];
 
 export const EXPERIENCE = [
-  { org: "UZOYA Space", title: "Co-founder and lead developer", where: "Nigeria", when: "Jul 2025 – present",
-    text: "Co-founder of UZOYA SPACE LIMITED, which runs the UZOYA marketplace and UZOYA Logistics. I lead engineering across every app.",
-    points: ["Built the UZOYA marketplace app and the UZOYA Logistics app (company, rider and customer modes) in Flutter.", "Built the logistics control room and internal admin in Next.js, and the marketplace website in Jaspr.", "Run one Serverpod backend shared by every app, and deployed the web platform."],
-    tech: ["Flutter", "Serverpod", "Next.js", "Jaspr", "PostgreSQL"], link: "/projects/uzoya-space/" },
-  { org: "Rick Development", title: "Software Engineer / Flutter Developer", where: "Remote", when: "Jun 2025 – present",
-    text: "Client projects across fintech and Web3: Billway, KnoxxPay, Bitmonie, Safevano, Sendiro, NunuPay, Malaswap, UpScreener, Televoris and Bizpaddi.",
-    points: ["Built transfers, virtual cards, KYC/BVN and Sign in with Apple on Billway.", "Worked in React Native on KnoxxPay and delivered its iOS builds through Codemagic.", "Took Bitmonie and Sendiro through App Store submission and review.", "Ran App Store and Play Store release pipelines across several client Apple Developer organisations."],
-    tech: ["Flutter", "React Native", "GetX", "Riverpod", "Laravel", "Codemagic"] },
-  { org: "Meghee · Cloudnotte Limited", title: "Flutter Developer, then Mobile Engineer", where: "Hybrid", when: "Aug 2024 – Mar 2026",
-    text: "Built and maintained the Cloudnotte school app and School Safety, built the Tojumi Health mobile app, and maintained Farmer's Success.",
-    points: ["Turned Figma designs into production screens and integrated REST and GraphQL APIs.", "Built real-time features: live classes, in-app calls and notifications.", "Shipped releases to Google Play and the App Store.", "From January 2026, also led Meghee Academy, the company's training arm."],
-    tech: ["Flutter", "Provider", "GraphQL", "LiveKit", "Socket.IO"] },
-  { org: "Independent products", title: "Founder and sole developer", where: "Nigeria", when: "2025 – present",
-    text: "Wellspring (live on the Microsoft Store), Houseplore, Stitches, MARA, Nearby and Handova, taken from idea to release on my own.",
-    points: ["Product design, database, backend, apps and deployment.", "Full-stack Dart with Serverpod and Jaspr, and Supabase backends."],
-    tech: ["Flutter", "Serverpod", "Supabase", "Jaspr", "Docker"] },
-  { org: "Maringo", title: "Flutter Developer Intern", where: "Remote", when: "Aug – Oct 2023",
-    text: "Built application features in Flutter and Dart using clean architecture, and tested them with the team.", points: [], tech: ["Flutter", "Dart"] },
-  { org: "Alarrt", title: "Flutter Developer Intern", where: "Remote", when: "Apr – May 2023",
-    text: "Turned UI designs into working Flutter interfaces and added features with senior developers.", points: [], tech: ["Flutter"] },
-  { org: "Owerri TechHub", title: "Flutter Developer and Technical Instructor", where: "Imo State, Nigeria", when: "Feb 2022 – Jan 2023",
-    text: "Designed and taught Flutter and Dart courses. Built Windows desktop apps with students, including a student app, a timetable app, a translator and a to-do app, and mentored them on architecture and state management.", points: [], tech: ["Flutter", "Provider", "Flutter for Windows"] },
+  { org: "UZOYA Space", title: "Co-founder & Lead Engineer", where: "Remote", when: "Jul 2025 – present",
+    text: "Co-founder of UZOYA SPACE LIMITED, which runs the UZOYA marketplace and UZOYA Logistics. I lead engineering for the marketplace and logistics products and am the largest contributor to the monorepo (131 commits).",
+    points: ["Built the Flutter marketplace app (Android, iOS, web) and the logistics app with company, rider and customer modes.", "Built the Next.js logistics control room and internal admin, served by one Serverpod backend (PostgreSQL, Redis) with a generated Dart client shared across apps.", "Deployed the web platform, including custom-domain and DNS configuration."],
+    tech: ["Flutter", "Serverpod", "Next.js", "PostgreSQL", "Redis"], link: "/projects/uzoya-space/" },
+  { org: "Rick Development", title: "Software Engineer, Full-Stack & Mobile", where: "Remote", when: "Jun 2025 – present",
+    text: "Client products across fintech, payments and Web3.",
+    points: ["Billway (Flutter): built transfers, wallet funding, virtual cards, KYC/BVN verification and biometric unlock (~300 commits).", "NunuPay (Laravel): top contributor to the payments API, including card issuing, deposits, flight bookings and webhooks.", "KnoxxPay (React Native, TypeScript): one of four engineers; built KYC and crypto screens with API integration and delivered iOS builds.", "Malaswap (Laravel, JavaScript): 117 commits covering NFTs, subscriptions, scheduled jobs and AI automation features.", "UpScreener Pro (Flutter): lead developer of a DeFi token screener and wallet (~100 commits in two months).", "SAFEVANO, Bitmonie, Sendiro: built wallet and swap features, fixed iOS signing and build issues, and took Sendiro through App Store review.", "Ran concurrent App Store and Google Play release pipelines across several client organisations."],
+    tech: ["Flutter", "React Native", "TypeScript", "Laravel", "PHP", "Codemagic"] },
+  { org: "Meghee · Cloudnotte Limited", title: "Flutter Developer → Mobile Engineer", where: "Hybrid", when: "Aug 2024 – Mar 2026",
+    text: "Mobile apps for education, health and agriculture.",
+    points: ["Cloudnotte: built and maintained a school management app with exams, live classes (LiveKit, Socket.IO) and Paystack payments over GraphQL and REST.", "School Safety: sole developer of a check-in app with ID scanning, location-verified child pickup and in-app calls.", "Tojumi Health and Farmer's Success: built and maintained Flutter apps, integrated REST and GraphQL APIs and released to Google Play.", "Led Meghee Academy, the company's developer training programme, from January 2026."],
+    tech: ["Flutter", "Provider", "GraphQL", "LiveKit", "Socket.IO", "Paystack"] },
+  { org: "Owerri TechHub", title: "Flutter Developer & Technical Instructor", where: "Owerri, Nigeria", when: "Feb 2022 – Jan 2023",
+    text: "Designed and taught Flutter and Dart courses.",
+    points: ["Mentored students on architecture and state management while building Windows desktop apps."], tech: ["Flutter", "Dart", "Flutter for Windows"] },
+  { org: "Alarrt & Maringo", title: "Flutter Developer Intern", where: "Remote", when: "Apr – May 2023 and Aug – Oct 2023",
+    text: "Turned UI designs into Flutter interfaces, applied clean architecture and tested features with the team.", points: [], tech: ["Flutter", "Dart"] },
 ];
 
 export const EDUCATION = [
-  { org: "Federal Polytechnic Nekede", title: "Higher National Diploma (HND), Electrical and Electronics Engineering", note: "Option: Electronics and Telecommunication. Also holds an OND in Electrical and Electronics Engineering from the same school." },
-  { org: "ALX Software Engineering", title: "Software engineering programme, 2022 – 2023", note: "C, Python, JavaScript, backend and DevOps tracks." },
+  { org: "ALX Africa", title: "ALX Software Engineering Programme (Full-Stack), 2022 – 2023", note: "" },
+  { org: "Federal Polytechnic Nekede", title: "HND, Electrical & Electronics Engineering (Electronics & Telecommunication)", note: "" },
+  { org: "Federal Polytechnic Nekede", title: "OND, Electrical & Electronics Engineering", note: "" },
 ];
 
+export const COMPETENCIES = ["Full-stack development", "Debugging and build stabilisation", "API design and integration", "Clean Architecture", "State management", "Database-backed systems", "Real-time features", "Testing", "CI/CD and release management", "Technical instruction and mentoring", "Presentation and client communication", "Server and cloud platform selection"];
+
 export const SKILLS = [
-  { group: "Mobile", items: ["Flutter", "Dart", "React Native", "Flutter for Windows", "Flutter web", "Responsive UI from Figma"] },
-  { group: "State management", items: ["Provider", "Riverpod", "GetX", "Redux Toolkit"] },
-  { group: "APIs & data", items: ["REST APIs", "GraphQL", "Dio", "WebSockets & Socket.IO", "Hive local storage", "Offline storage"] },
-  { group: "Backend", items: ["Supabase (Postgres, Realtime, Auth, Storage)", "Firebase (Auth, Cloud Messaging)", "Serverpod", "Laravel", "PostgreSQL"] },
-  { group: "Web & Web3", items: ["Jaspr", "Next.js", "web3dart", "WalletConnect", "Solana payments"] },
-  { group: "Release & tooling", items: ["App Store Connect", "Google Play Console", "Microsoft Store (Partner Center)", "iOS certificates & provisioning", "Codemagic CI/CD", "Docker & Docker Compose", "DigitalOcean & AWS EC2", "Git & GitHub"] },
+  { group: "Languages", items: ["Dart", "TypeScript", "JavaScript", "PHP", "SQL", "Solidity"] },
+  { group: "Mobile & desktop", items: ["Flutter (iOS, Android, Windows, web)", "React Native", "Expo", "Provider", "Riverpod", "GetX", "Redux Toolkit / RTK Query"] },
+  { group: "Web & backend", items: ["Next.js", "React", "Jaspr", "Laravel", "Serverpod", "Supabase", "Firebase", "REST", "GraphQL", "WebSockets / Socket.IO", "Payment webhooks"] },
+  { group: "Databases", items: ["PostgreSQL", "PostGIS", "MySQL", "Redis", "Hive"] },
+  { group: "DevOps & tools", items: ["Git", "Docker", "Docker Compose", "AWS EC2", "DigitalOcean", "Linux", "GitHub Actions", "Codemagic", "App Store Connect", "Google Play Console", "Microsoft Partner Center", "Figma"] },
+  { group: "Fintech & Web3", items: ["Wallets", "Virtual cards", "KYC/BVN", "Paystack", "web3dart", "WalletConnect", "Solana payments", "DEX swaps", "Staking"] },
 ];
 
 export const PRINCIPLES = [

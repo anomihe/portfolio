@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, ACTIVITY, DOMAINS, PROJECTS, EXPERIENCE, EDUCATION, SKILLS, PRINCIPLES } from "./data.mjs";
+import { SITE, ACTIVITY, DOMAINS, PROJECTS, EXPERIENCE, EDUCATION, SKILLS, PRINCIPLES, COMPETENCIES } from "./data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const V = Date.now().toString(36); // cache-busting for CSS/JS
@@ -30,7 +30,7 @@ const person = {
   worksFor: [{ "@type": "Organization", name: "Rick Development", url: "https://rickdevelopment.com" }, { "@id": SITE.url + "/#uzoya" }],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "Federal Polytechnic Nekede" }, { "@type": "EducationalOrganization", name: "ALX Software Engineering" }],
   hasOccupation: { "@type": "Occupation", name: "Flutter Mobile Developer", occupationLocation: { "@type": "Country", name: "Nigeria" }, skills: "Flutter, Dart, mobile app development, API integration, REST, GraphQL, Firebase, Supabase" },
-  knowsAbout: ["Flutter", "Dart", "Mobile application development", "Cross-platform app development", "API integration", "REST APIs", "GraphQL", "Firebase", "Supabase", "Serverpod", "React Native", "Riverpod", "Provider", "GetX", "App Store and Google Play publishing", "Fintech apps", "Web3 wallets"],
+  knowsAbout: ["Full-stack development", "AI code evaluation", "Code review", "Debugging", "TypeScript", "JavaScript", "PHP", "Laravel", "Next.js", "Flutter", "Dart", "Mobile application development", "Cross-platform app development", "API integration", "REST APIs", "GraphQL", "Firebase", "Supabase", "Serverpod", "React Native", "Riverpod", "Provider", "GetX", "App Store and Google Play publishing", "Fintech apps", "Web3 wallets"],
   subjectOf: { "@type": "DigitalDocument", name: "CV of Anomihe Nmesoma Kenneth", url: abs(SITE.cv), encodingFormat: "application/pdf" },
   sameAs,
 };
@@ -120,7 +120,7 @@ function footer() {
     <div class="foot-grid">
       <div>
         <a class="brand" href="/"><span class="mark" aria-hidden="true">K<i>A</i></span>Kenneth Anomihe</a>
-        <p>Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe and Nmesoma Kenneth. Software engineer and Flutter mobile developer based in Nigeria, open to remote and international roles.</p>
+        <p>Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe and Nmesoma Kenneth. Full-stack and mobile software engineer based in Nigeria, open to remote roles and AI code evaluation work.</p>
       </div>
       <div>
         <h2>Site</h2>
@@ -177,7 +177,7 @@ function contactBlock(id = "contact") {
       <div>
         <p class="eyebrow">Contact</p>
         <h2 id="${id}-h">Let's build something people rely on.</h2>
-        <p>I'm open to remote and international roles in Flutter and mobile development, and to freelance projects. The quickest way to reach me is email or WhatsApp. I read every message.</p>
+        <p>I'm open to remote roles in full-stack and mobile development, AI training work in code review, model response evaluation and debugging, and freelance projects. The quickest way to reach me is email or WhatsApp. I read every message.</p>
       </div>
       <div class="c-links">
         <a class="c-link" href="mailto:${SITE.email}"><span>Email me<small>${SITE.email}</small></span><span class="go">Write ↗</span></a>
@@ -215,10 +215,10 @@ function home() {
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><b>Software Engineer</b> | Flutter Mobile Developer</p>
+      <p class="eyebrow"><b>Software Engineer</b> | Full-Stack &amp; Mobile | AI Code Evaluation</p>
       <h1 id="hero-h">Hi, I'm <span class="name">Kenneth Anomihe.</span></h1>
       <p class="sub">I build reliable, scalable and intuitive mobile applications that solve real-world problems.</p>
-      <p class="lede">I'm a software engineer based in Nigeria, specialising in Flutter mobile development, API integration and building functional digital products. I enjoy turning complex ideas into practical software experiences.</p>
+      <p class="lede">I'm a full-stack and mobile software engineer based in Nigeria. I build fintech, payments, Web3 and edtech products in Dart, TypeScript, JavaScript and PHP, from the interface to the backend, deployment and store release.</p>
       <div class="cta-row">
         <a class="btn primary" href="/projects/">Explore My Projects ${ICON.arrow}</a>
         <a class="btn" href="#contact">Let's Connect</a>
@@ -247,12 +247,12 @@ function home() {
       <dl class="facts">
         <div><dt>Full name</dt><dd>Anomihe Nmesoma Kenneth</dd></div>
         <div><dt>Also known as</dt><dd>Nmesoma Kenneth, Nmesoma Anomihe</dd></div>
-        <div><dt>Role</dt><dd>Flutter Mobile Developer</dd></div>
+        <div><dt>Role</dt><dd>Full-Stack &amp; Mobile Software Engineer</dd></div>
         <div><dt>Co-founder</dt><dd><a href="/projects/uzoya-space/">UZOYA Space</a></dd></div>
         <div><dt>Level</dt><dd>Intermediate / mid-level</dd></div>
         <div><dt>Experience</dt><dd>About 4.5 years</dd></div>
         <div><dt>Based in</dt><dd>Nigeria</dd></div>
-        <div><dt>Open to</dt><dd>Remote & international roles</dd></div>
+        <div><dt>Open to</dt><dd>Remote roles, incl. AI code evaluation</dd></div>
         <div><dt>Commits since mid-2025</dt><dd class="tnum">${totalCommits.toLocaleString("en-GB")}</dd></div>
       </dl>
     </div>
@@ -268,7 +268,7 @@ function home() {
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Featured projects</p><h2 id="projects-h">Apps I've built and shipped</h2></div>
-      <p>A selection of products, with what each one solves and exactly what I did on it. Team projects are marked, and so is the one built in React Native.</p>
+      <p>A selection of products, with what each one solves and exactly what I did on it. Team projects are marked, and so are the ones built in React Native.</p>
     </div>
     <div class="feature-list">
       ${featured.map((p) => `<article class="feature">
@@ -299,6 +299,7 @@ function home() {
       <p>Grouped by what they're for. Every item here is something I've used in a shipped or in-progress product listed on this site.</p>
     </div>
     <div class="skills">
+      <div class="skill-row"><h3>Core competencies</h3><div class="chips">${COMPETENCIES.map(chip).join("")}</div></div>
       ${SKILLS.map((g) => `<div class="skill-row"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(chip).join("")}</div></div>`).join("\n      ")}
     </div>
   </div>
@@ -338,8 +339,8 @@ function home() {
 ${contactBlock()}`;
   return page({
     path: "/", current: "/",
-    title: "Kenneth Anomihe | Flutter Developer & Software Engineer in Nigeria",
-    description: "Meet Kenneth Anomihe, also known as Anomihe Nmesoma Kenneth, a Flutter Mobile Developer and Software Engineer from Nigeria specialising in mobile application development, Flutter, Dart and API integration.",
+    title: "Kenneth Anomihe | Full-Stack & Mobile Software Engineer (Flutter, React Native)",
+    description: "Kenneth Anomihe (Anomihe Nmesoma Kenneth) is a full-stack and mobile software engineer in Nigeria building fintech, payments, Web3 and edtech apps with Flutter, React Native, Laravel and Next.js. Open to remote roles and AI code evaluation work.",
     graph: [website, person, uzoya, { "@type": "ProfilePage", "@id": SITE.url + "/#profile", url: SITE.url + "/", name: "Kenneth Anomihe, Flutter Developer and Software Engineer", isPartOf: { "@id": website["@id"] }, mainEntity: { "@id": personId }, dateModified: SITE.updated, inLanguage: "en" }],
     body,
   });
@@ -352,7 +353,7 @@ function about() {
     <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">About</li></ol>
     <p class="eyebrow">About</p>
     <h1 style="margin-top:12px">About Kenneth Anomihe</h1>
-    <p class="lede">Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe, Nmesoma Kenneth or Nmesoma Anomihe. A software engineer in Nigeria who specialises in Flutter mobile development.</p>
+    <p class="lede">Anomihe Nmesoma Kenneth, also known as Kenneth Anomihe, Nmesoma Kenneth or Nmesoma Anomihe. A full-stack and mobile software engineer in Nigeria, and co-founder of UZOYA Space.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0">
@@ -371,15 +372,17 @@ function about() {
         <li><strong>Real-time features:</strong> chat, live quizzes, live classes and calls with LiveKit and Supabase Realtime.</li>
         <li><strong>Fintech and Web3 flows:</strong> transfers, virtual cards, KYC/BVN, wallets, swaps and WalletConnect.</li>
         <li><strong>Release engineering:</strong> certificates and provisioning, App Store Connect, Google Play Console, Microsoft Partner Center and Codemagic.</li>
-        <li><strong>Backend when needed:</strong> Supabase, Firebase, Serverpod and Laravel, deployed with Docker.</li>
+        <li><strong>Full-stack work:</strong> Laravel, Next.js, Serverpod, Supabase and Firebase backends, with PostgreSQL, MySQL and Redis, deployed with Docker on AWS or DigitalOcean.</li>
+        <li><strong>Debugging and code review:</strong> stabilising broken builds, signing pipelines and production bugs, and explaining the fix clearly.</li>
+        <li><strong>Teaching and communication:</strong> I've taught programming, led a developer training programme and presented apps to clients and teams.</li>
       </ul>
 
       <h2>What I'm looking for</h2>
-      <p>I'm open to remote and international roles as a Flutter or mobile developer, and to freelance projects where I can own the mobile app. I work well in small teams that ship often.</p>
+      <p>I'm open to remote full-stack and mobile roles, and to AI training work in code generation review, model response evaluation and debugging. My mix of shipping production code across several languages and teaching it suits work where technical decisions need to be judged and explained clearly. I'm also open to freelance projects.</p>
 
       <h2>Education</h2>
       <div class="edu">
-        ${EDUCATION.map((e) => `<div><h3>${esc(e.org)}</h3><p><strong>${esc(e.title)}</strong></p><p>${esc(e.note)}</p></div>`).join("")}
+        ${EDUCATION.map((e) => `<div><h3>${esc(e.org)}</h3><p><strong>${esc(e.title)}</strong></p>${e.note ? `<p>${esc(e.note)}</p>` : ""}</div>`).join("")}
       </div>
 
       <h2 id="cv">My CV</h2>
@@ -392,7 +395,7 @@ function about() {
       <dl>
         <div><dt>Full name</dt><dd>Anomihe Nmesoma Kenneth</dd></div>
         <div><dt>Also known as</dt><dd>Kenneth Anomihe, Nmesoma Kenneth, Nmesoma Anomihe, Anomihe Nmesoma</dd></div>
-        <div><dt>Role</dt><dd>Flutter Mobile Developer and Software Engineer</dd></div>
+        <div><dt>Role</dt><dd>Full-Stack &amp; Mobile Software Engineer</dd></div>
         <div><dt>Based in</dt><dd>Nigeria</dd></div>
         <div><dt>Co-founder</dt><dd>UZOYA Space</dd></div>
         <div><dt>Currently</dt><dd>Rick Development (remote)</dd></div>
